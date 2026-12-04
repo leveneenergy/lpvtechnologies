@@ -63,7 +63,7 @@
             </div>
           </div>
         </div>
-        <form class="cf-card needs-validation" data-emailjs data-subject="Website contact form" novalidate>
+        <form id="contact-form" class="cf-card" novalidate>
           <div class="cf-field"><label for="c-name">Name <span>*</span></label><input id="c-name" name="name"
               placeholder="Name" required></div>
           <div class="cf-row">
@@ -136,6 +136,41 @@
   <script src="../js/components.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/sanity.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var btn = form.querySelector('.cf-btn');
+      var msg = form.querySelector('.form-msg');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        msg.textContent = '';
+        if (!form.reportValidity()) return;
+        if (!window.emailjs) {
+          msg.textContent = 'Message could not be sent. Please email hello@lpvtechnologies.com.';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        emailjs.sendForm('service_v211cql', 'template_zgvd0p7', form, { publicKey: 'SnVnxW8OGVLeKuIFg' })
+          .then(function () {
+            form.reset();
+            msg.textContent = 'Thank you. Your message has been sent.';
+          })
+          .catch(function (err) {
+            console.error('EmailJS error:', err);
+            msg.textContent = 'Message could not be sent. Please try again or email hello@lpvtechnologies.com.';
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+          });
+      });
+    })();
+  </script>
 </body>
 
 </html>
