@@ -3923,3 +3923,41 @@ img {
     line-height: 1.42;
   }
 }
+
+/* ===== QUOTE FORM: Responsive motion and touch feedback ===== */
+.form-card .form-control,
+.form-card .form-select,
+.form-card .btn {
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease,
+    color .22s ease, transform .22s ease;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+  transform: translateY(-1px);
+}
+
+.form-card .btn:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 991.98px) {
+  .form-card.home-motion,
+  .form-card .row > div.home-motion {
+    transition-duration: .7s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-card .form-control,
+  .form-card .form-select,
+  .form-card .btn {
+    transition: none;
+  }
+
+  .form-card .form-control:focus,
+  .form-card .form-select:focus,
+  .form-card .btn:active {
+    transform: none;
+  }
+}
