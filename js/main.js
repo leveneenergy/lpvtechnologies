@@ -163,7 +163,10 @@
       { selector: ".fq-find-text", direction: "left" },
       { selector: ".fq-find-img", direction: "right" },
       { selector: ".fq-head", direction: "up" },
-      { selector: '[data-sanity="faq-cards"]', direction: "up" }
+      { selector: '[data-sanity="faq-cards"]', direction: "up" },
+      { selector: ".quote-intro", direction: "up" },
+      { selector: ".form-card", direction: "up" },
+      { selector: ".form-card .row > div", direction: "up" }
     ];
     var sectionObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
